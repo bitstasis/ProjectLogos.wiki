@@ -1,0 +1,74 @@
+=API=
+Для реалізації проекту планується використати [https://math.ly/ '''Math.ly'''] API для генерування випадкового прикладу на задану тему, [https://www.mathjax.org '''MathJax'''] API для відображення на сторінці сайту мови розмітки LaTeX, [http://mathquill.com/ '''Mathquill'''] для зручного вводу математики на веб сторінці.
+
+==Приклад використання Math.ly API в Python для отримання випадкового завдання==
+```python
+from pprint import pprint
+import requests
+raw_url = "https://math.ly/api/v1/"
+subject = "algebra/"
+problem_type = "linear-equations"
+difficulty = "beginner"
+url = raw_url + subject + problem_type + ".json?difficulty=" + difficulty
+result = requests.get(url)
+r = result.json()
+pprint(r)
+```
+
+У цьомо випадку буде отримано завдання, тестові відповіді, і вказану правильну відповідь у форматі мови розмітки MathML. За допомогою бібліотеки '''lxml''' для python дані можна перетворити у формат мови розмітки LaTeX, з якою легше працювати при конвертуванні в формат PDF за допомогою бібліотеки latex у Python. У випадку вводу завдання користувачем, ми зможемо відразу отримати текст у форматі LaTeX, адже буде використовуватися сервіс Mathquill.
+
+=Markup Languages=
+*[https://en.wikipedia.org/wiki/LaTeX '''LaTeX'''] - Найбільш розповсюджена та найширше застосовувана мова розмітки для високоякісного оформлення документів. Дуже часто використовується в поліграфії а також в написанні математичних статтей, публікацій, книжок тощо. Є по суті пакетом макросів для її попередника - TeX. Саме ця мова стане основною мовою для відображення математчних формул а також заповнення PDF-файлу в цьому проекті.
+
+*[https://en.wikipedia.org/wiki/MathML '''MathML'''] - Математична мова розмітки, основана на XML. Використовується на веб-сторінках для відображання математичного контетну. Саме у цьому форматі Math.ly API повертає приклади. MathML має статус '''рекомендації''' консорціуму [https://www.w3.org/Math/draft-spec/mathml.html '''W3C'''], проте тепер її в більшості випадків замінив набаго більш читабельний та простіший для сприйняття LaTeX, для якого раніше не було підтримки на більшості веб-ресурсів.
+
+*[https://en.wikipedia.org/wiki/HTML '''HTML'''] - Стандарта мова розмітки для більшості веб-сайтів та веб-ресурсів, в тому числі й цього проекту.
+
+==Порівняння LaTeX та MathML==
+
+Розглянемо формулу для знаходення коренів квадратного рівняння:
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=x=\frac{-b&space;\pm&space;\sqrt{b^2&space;-&space;4ac}}{2a}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?x=\frac{-b&space;\pm&space;\sqrt{b^2&space;-&space;4ac}}{2a}" title="x=\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}" /></a>
+----
+У '''LaTeX''' вона б відповідала наступному виразу:
+
+```latex
+$x=\frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$
+```
+
+У '''MathML''':
+
+```xml
+<math xmlns="http://www.w3.org/1998/Math/MathML">
+ <mi>x</mi>
+ <mo>=</mo>
+ <mfrac>
+  <mrow>
+   <mrow>
+    <mo>-</mo>
+    <mi>b</mi>
+   </mrow>
+   <mo>&PlusMinus;</mo>
+   <msqrt>
+    <msup>
+     <mi>b</mi>
+     <mn>2</mn>
+    </msup>
+    <mo>-</mo>
+    <mrow>
+     <mn>4</mn>
+     <mo>&InvisibleTimes;</mo>
+     <mi>a</mi>
+     <mo>&InvisibleTimes;</mo>
+     <mi>c</mi>
+    </mrow>
+   </msqrt>
+  </mrow>
+  <mrow>
+   <mn>2</mn>
+   <mo>&InvisibleTimes;</mo>
+   <mi>a</mi>
+  </mrow>
+ </mfrac>
+</math>
+```
