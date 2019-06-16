@@ -12,4 +12,4 @@ https://github.com/Centurion256/ProjectLogos/blob/master/video_presentation/vide
 
 '''docker pull centurion256/project-logos'''
 
-'''docker run --name "назва_конейнера" -p 127.0.0.1:80:5000 -d'''
+'''docker run --name "назва_конейнера" -p 127.0.0.1:80:5000 centurion256/project-logos'''
